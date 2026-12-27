@@ -35,7 +35,7 @@ const main = async () => {
     //2. Find the last event which happened.
     let commitId = snapShotId;
     try {
-        const latestEvents = await command_receiver_client.xRevRange("engine_events", "+", "-", { COUNT: 1 });
+        const latestEvents = await command_receiver_client.xRevRange("engine:events", "+", "-", { COUNT: 1 });
         if (latestEvents && latestEvents.length > 0) {
             const parsedEventData = JSON.parse(latestEvents[0]?.message.event!);
             if (parsedEventData && parsedEventData.streamId) {
@@ -51,7 +51,7 @@ const main = async () => {
     if (snapShotId !== commitId) {
         console.log(`Replaying events from ${snapShotId} to ${commitId}`);
         try {
-            const replayMessages = await command_receiver_client.xRange("engine_data", `(${snapShotId}`, commitId);
+            const replayMessages = await command_receiver_client.xRange("engine:requests", `(${snapShotId}`, commitId);
             for (const msg of replayMessages) {
                 //@ts-ignore
                 const parsedData = JSON.parse(msg.message.data) as EngineRequest;
@@ -87,6 +87,7 @@ const main = async () => {
         console.log("Event Recieved", parsedData);
         //@ts-ignore
         const streamId = message[0].messages[0].id;
+        lastProcessedId = streamId;
         try {
             const response = engine.execute(parsedData, streamId);
             if (!response) {
