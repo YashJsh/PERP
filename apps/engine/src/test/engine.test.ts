@@ -1461,7 +1461,7 @@ describe("snapshot", () => {
 
     expect(content.snapShotId).toBe(result.event.snapshotId);
     expect(content.streamId).toBe(streamId);
-    expect(content.last_procccessed_command_id).toBe("abc-123");
+    expect(content.last_processed_command_id).toBe("abc-123");
     expect(content.balances["snap-user"]).toEqual({ available: 10000, locked: 500 });
     expect(content.orders["snap-order-1"]).toEqual(order);
     expect(content.positions["snap-user" + SYMBOL]).toEqual(pos);

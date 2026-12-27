@@ -6,7 +6,7 @@ import path from "path";
 
 interface SnapShot {
   streamId: string,
-  last_procccessed_command_id: string,
+  last_processed_command_id: string,
   snapShotId: string,
   orders: Record<string, Order>,
   orderbooks: Record<string, OrderBookSnapshot>,
@@ -33,7 +33,7 @@ const takeSnapshot = (streamId: string, state: EngineState) => {
   const snapshot: SnapShot = {
     streamId,
     snapShotId: snapshotId,
-    last_procccessed_command_id: state.lastCommandProcessedId,
+    last_processed_command_id: state.lastCommandProcessedId,
     orders: Object.fromEntries(state.orders),
     orderbooks: Object.fromEntries(
       [...state.orderbooks].map(([symbol, orderBook]) => [symbol, orderBook.toSnapshot()])

@@ -16,7 +16,7 @@ const listen_Orders = async () => {
     }
     console.log(response);
     //@ts-ignore
-    let data = response[0].messages[0].message.response as { event: EngineEvent };
+    let data = { event: JSON.parse(response[0].messages[0].message.event) as EngineEvent };
     console.log("Data recieved is : ", data.event);
     handleData(data);
   }
